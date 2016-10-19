@@ -1,5 +1,4 @@
 JForexUtils is a collection of user-friendly, robust and useful tools for working with the <a href="https://www.dukascopy.com/wiki/#">JForex API</a> from <a href="https://www.dukascopy.com">Dukascopy</a>.
-
 It basically wraps the most used native API calls to provide a much cleaner and less cumbersome way of working.
 
 ### JForexUtils relies on Java 8
@@ -15,3 +14,5 @@ A primary developing goal is to provide the user with a declarative programming 
 ### JForexUtil uses <a href="https://github.com/ReactiveX/RxJava">RxJava</a>.
 
 A trading strategy creates, changes and closes orders frequently during its run. Since all of these operations involve a server client communication, JForexUtils makes heavy use of the RxJava library. This way, the user can specify many communication handlers in case of success, failure or reject.
+
+**Make sure you have basic understanding of RxJava before using JForexUtils.**
