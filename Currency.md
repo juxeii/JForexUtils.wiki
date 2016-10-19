@@ -1,1 +1,0 @@
-The description of the currency related tools.
