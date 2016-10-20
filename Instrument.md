@@ -46,3 +46,45 @@ Set<ICurrency> partnerCurrencies = CurrencyFactory.fromNames("USD", "GBP", "JPY"
 Set<Instrument> instruments =
 		InstrumentFactory.combineAllWithAnchorCurrency(CurrencyFactory.EUR, partnerCurrencies);
 ```
+
+## InstrumentUtil
+**Class: `InstrumentUtil` / Package: `com.jforex.programming.instrument`**
+
+The class `InstrumentUtil` acts like a wrapper around `Instrument` and provides very useful method which are tedious to implement via the native API. An instance of `InstrumentUtil `can be obtained from `JForexUtil`.
+Most of the methods are easy to understand and the next snippet show some of them:
+```java
+InstrumentUtil instrumentUtil = jForexUtil.instrumentUtil(Instrument.EURUSD);
+// Receiving quotes and spread
+double ask = instrumentUtil.askQuote();
+double bid = instrumentUtil.bidQuote();
+ITick tick = instrumentUtil.tickQuote();
+IBar bar = instrumentUtil.barQuote(barParams);
+
+// Calculations
+double spread = instrumentUtil.spread();
+double convertedAmount = instrumentUtil.convertAmount(0.123,
+													  Instrument.GBPAUD,
+													  OfferSide.ASK);
+double pipValueInCurrency = instrumentUtil.pipValueInCurrency(0.123,
+															  CurrencyFactory.GBP,
+															  OfferSide.BID);
+```
+You see how easy it is to receive the latest quotes for an instrument. Compare this with directly using the [`IHistory methods`](https://www.dukascopy.com/client/javadoc/com/dukascopy/api/IHistory.html). 
+
+The calculation examples are also very powerful. Sometimes you want to get the current spread of an instrument and there is no direct support in the native API. As you see, with `InstrumentUtil` it becomes a one liner.
+
+The `convertAmount` method takes an amount, the instrument to convert the amount to, and the offer side. It returns the equivalent amount for the given instrument.
+
+Finally, the `pipValueInCurrency` method takes an amount, a target currency, and the offer side. It returns the current pipValue of the instrument converted to the currency you specified. In this example, since the underlying instrument is `EUR/USD`, the raw pipValue for the amound would be in `USD`. Since we specified `GBP` as the target currency, this pipValue then gets converted with the help of the current rate of `GBP/USD`.
+
+The `InstrumentUtil` class has also some static methods to work with, like getting the instrument name, number of digits etc. For them you don't need to get an instance from `JForexUtil`; here are some examples:
+```java
+int digits = InstrumentUtil.numberOfDigits(Instrument.EURJPY);
+String quoteCurrencyName = InstrumentUtil.quoteCurrencyName(Instrument.EURUSD);
+String nameNoSlash = InstrumentUtil.toStringNoSeparator(Instrument.GBPAUD);
+```
+The `numberOfDigits` method returns three for `JPY` based instruments and five for the all others.
+The `quoteCurrencyName` method returns the String of the quote currency, here it is `"USD"`.
+The `toStringNoSeparator` method returns the instrument string withoud the slash `"/"`, here it is `"GBPAUD"`.
+
+There are more useful methods for `InstrumentUtil`, please checkout the javadocs to explore them.
