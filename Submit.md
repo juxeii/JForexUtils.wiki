@@ -33,7 +33,7 @@ OrderParams eurusdParams = OrderParams
 
 OrderParams audusdParams = eurusdParams
 	.clone()
-	.forInstrument(Instrument.EURUSD)
+	.forInstrument(Instrument.AUDUSD)
 	.build();
 ```
 After specifying an optional parameter you can always finish the creation of the instance by calling `build()`. Another nice feature of `OrderParams` is the possibility to clone an existing object and overwrite only that part you want to change(e.g. the instrument as in the above example). This saves a lot of typing and enables good reuse.
