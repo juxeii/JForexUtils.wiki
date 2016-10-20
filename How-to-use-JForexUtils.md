@@ -1,9 +1,9 @@
 ## Usage within strategies
-**Class: JForexUtil / Package: com.jforex.programming.init**
+**Class: `JForexUtil` / Package: `com.jforex.programming.init`**
 
-JForexUtils is message and event driven by the JForex framework. In order to forward all events to the library, one has to create an instance of the JForexUtil class. 
+JForexUtils is message and event driven by the JForex framework. In order to forward all events to the library, one has to create an instance of the `JForexUtil `class. 
 
-Here's a minimal example of how you can start using JForexUtils in your IStrategy file:
+Here's a minimal example of how you can start using JForexUtils in your `IStrategy `file:
 
 ```java
 public class JFSkeletonStrategy implements IStrategy {
@@ -48,16 +48,16 @@ public class JFSkeletonStrategy implements IStrategy {
 }
 ```
 As you can see, only minimal changes are needed to get JForexUtils running.
-The JForexUtil class is the main container/factory for many other useful classes which are described in detail on the other wiki pages.
+The `JForexUtil `class is the main container/factory for many other useful classes which are described in detail on the other wiki pages.
 
 ## Usage with standalone JForex API
-**Class: ClientUtil / Package: com.jforex.programming.client**
+**Class: `ClientUtil `/ Package: `com.jforex.programming.client`**
 
 JForexUtils can also be used a useful utility for working with the <a href="https://www.dukascopy.com/wiki/#JForex_SDK">standalone JForex API</a>.
-The class _ClientUtil_ provides various helper methods for working with the <a href="https://www.dukascopy.com/client/javadoc/com/dukascopy/api/system/IClient.html">IClient</a> instance.
-All you need is the IClient/ITesterClient instance(together with your <a href="https://www.dukascopy.com/client/javadoc/com/dukascopy/api/system/IClient.html#setCacheDirectory(java.io.File)">cachePath</a>) and provide it as the first parameter to the _ClientUtil_ class.
+The class `ClientUtil `provides various helper methods for working with the <a href="https://www.dukascopy.com/client/javadoc/com/dukascopy/api/system/IClient.html">IClient</a> instance.
+All you need is the IClient/ITesterClient instance(together with your <a href="https://www.dukascopy.com/client/javadoc/com/dukascopy/api/system/IClient.html#setCacheDirectory(java.io.File)">cachePath</a>) and provide it as the first parameter to the `ClientUtil` class.
 
-Here's a minimal example of how you can start using _ClientUtil_ in your Java app:
+Here's a minimal example of how you can start using `ClientUtil` in your Java app:
 
 ```java
 public static void main(String[] args) throws Exception {
@@ -65,4 +65,4 @@ public static void main(String[] args) throws Exception {
         ClientUtil clientUtil = new ClientUtil(client, "yourCachePath");
 }
 ```
-All features of _ClientUtil_ are described in detail on other wiki pages.
+All features of `ClientUtil` are described in detail on other wiki pages.
