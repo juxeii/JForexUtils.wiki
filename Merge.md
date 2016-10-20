@@ -16,3 +16,9 @@ This is not a simple task and JForexUtils tries to help you here in automating t
 Two sidenotes on this:
 - It is not clear why Dukascopy itself does not provide an API which takes care of merging in one go.
 - This feature of `OrderUtil` is by far the most complex of the entire library!
+
+We start to explain the complex merge feature by looking at the method signature:
+```java
+public Observable<OrderEvent> mergeOrders(final Collection<IOrder> toMergeOrders,
+                                          final MergeCommand command)
+```
