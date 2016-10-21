@@ -8,9 +8,9 @@ This class provides factory methods for creating ICurrency instances from variou
 #### Predefined currencies
 For all major currencies there already exists a public instance:
 ```java
-ICurrency eur=CurrencyFactory.EUR;
-ICurrency usd=CurrencyFactory.USD;
-ICurrency jpy=CurrencyFactory.JPY;
+ICurrency eur = CurrencyFactory.EUR;
+ICurrency usd = CurrencyFactory.USD;
+ICurrency jpy = CurrencyFactory.JPY;
 //...etc
 ```
 
@@ -43,4 +43,18 @@ Set<Instrument> instruments = new HashSet<>();
 instruments.add(Instrument.EURUSD);
 instruments.add(Instrument.GBPUSD);
 Set<ICurrency> currenciesFromSet = CurrencyFactory.fromInstruments(instruments);
+```
+
+## CurrencyUtil
+**Class: `CurrencyUtil` / Package: `com.jforex.programming.currency`**
+
+This little class provides some methods for checking if a currency string is valid and if a currency is contained in instruments. Since its public API is static, you must use it in a static way. These methods are very simple speak for themselves:
+```java
+boolean invalidName = CurrencyUtil.isNameValid("ups");
+boolean validName = CurrencyUtil.isNameValid("EUR");
+
+boolean nameContainsInInstrument =
+		CurrencyUtil.isInInstrument("EUR", Instrument.EURUSD);
+boolean containsInInstrument =
+		CurrencyUtil.isInInstrument(CurrencyFactory.EUR, Instrument.EURUSD);
 ```
