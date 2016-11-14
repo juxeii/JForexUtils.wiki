@@ -39,7 +39,7 @@ OrderParams audusdParams = eurusdParams
 After specifying an optional parameter you can always finish the creation of the instance by calling `build()`. Another nice feature of `OrderParams` is the possibility to clone an existing object and overwrite only that part you want to change(e.g. the instrument as in the above example). This saves a lot of typing and enables good reuse.
 
 ## Submit Order
-After creating an `OrderParams` object we can finally submit a new order to the server. All we need to do is calling `submitOrder` on the `OrderUtil` instance(see the [`Order handling page`](https://github.com/juxeii/JForexUtils/wiki/Order-Handling) on how to obtain the `OrderUtil` instance).
+After creating an `OrderParams` object we can finally submit a new order to the server. All we need to do is calling `submitOrder` on the `OrderUtil` instance which is directly at your disposal after extending from `JForexUtilsStrategy`.
 
 Here's an example of submitting an order:
 ```java
